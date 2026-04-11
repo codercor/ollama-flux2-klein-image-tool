@@ -1,0 +1,96 @@
+identity:
+  name: image_generate
+  author: codercor
+  label:
+    en_US: Generate Image
+    zh_Hans: 生成图像
+    pt_BR: Gerar Imagem
+description:
+  human:
+    en_US: Generate one or more images with Ollama using the configured image model.
+    zh_Hans: 使用已配置的图像模型通过 Ollama 生成一张或多张图像。
+    pt_BR: Gere uma ou mais imagens com Ollama usando o modelo configurado.
+  llm: Generates images with Ollama through the OpenAI-compatible image endpoint. Use it when the user asks for a generated image, poster, social post, or branded visual.
+parameters:
+  - name: prompt
+    type: string
+    required: true
+    form: form
+    label:
+      en_US: Prompt
+      zh_Hans: 提示词
+      pt_BR: Prompt
+    human_description:
+      en_US: The full image prompt to send to the model.
+      zh_Hans: 发送给模型的完整图像提示词。
+      pt_BR: O prompt completo da imagem a ser enviado ao modelo.
+    llm_description: A complete image-generation prompt with subject, composition, lighting, style, and any exact text to render.
+    placeholder:
+      en_US: A premium launch poster for SKRILLEX with black and acid green branding...
+      zh_Hans: 例如：一个黑色与酸绿色品牌风格的 SKRILLEX 高级发布海报...
+      pt_BR: "Ex.: Um pôster premium de lançamento para SKRILLEX com branding preto e verde ácido..."
+  - name: size
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: Image size
+      zh_Hans: 图像尺寸
+      pt_BR: Tamanho da imagem
+    human_description:
+      en_US: Image size in WIDTHxHEIGHT format. 1024x1024 is recommended for FLUX.2 Klein.
+      zh_Hans: 使用 WIDTHxHEIGHT 格式。推荐使用 1024x1024。
+      pt_BR: Tamanho no formato WIDTHxHEIGHT. 1024x1024 é recomendado para FLUX.2 Klein.
+    llm_description: Requested output image size, for example 1024x1024.
+    placeholder:
+      en_US: 1024x1024
+      zh_Hans: 1024x1024
+      pt_BR: 1024x1024
+  - name: n
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: Number of images
+      zh_Hans: 图像数量
+      pt_BR: Número de imagens
+    human_description:
+      en_US: How many images to request.
+      zh_Hans: 要生成多少张图像。
+      pt_BR: Quantas imagens solicitar.
+    llm_description: Number of images to generate. Keep this low on slower machines.
+    default: 1
+    min: 1
+    max: 4
+  - name: model
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: Override model
+      zh_Hans: 覆盖模型
+      pt_BR: Sobrescrever modelo
+    human_description:
+      en_US: Optional. Leave empty to use the provider default model.
+      zh_Hans: 可选。留空则使用 provider 默认模型。
+      pt_BR: Opcional. Deixe vazio para usar o modelo padrão do provider.
+    llm_description: Optional model override, for example x/flux2-klein:4b or x/flux2-klein:9b.
+    placeholder:
+      en_US: x/flux2-klein
+      zh_Hans: x/flux2-klein
+      pt_BR: x/flux2-klein
+output_schema:
+  type: object
+  properties:
+    model:
+      type: string
+      description: The model that generated the images.
+    image_count:
+      type: integer
+      description: Number of images returned.
+    prompt_used:
+      type: string
+      description: The final prompt sent to Ollama.
+extra:
+  python:
+    source: tools/image_generate.py

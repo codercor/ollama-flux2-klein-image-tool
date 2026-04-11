@@ -1,0 +1,82 @@
+identity:
+  author: codercor
+  name: ollama_flux2_klein
+  label:
+    en_US: Ollama FLUX.2 Klein
+    zh_Hans: Ollama FLUX.2 Klein
+    pt_BR: Ollama FLUX.2 Klein
+  description:
+    en_US: Generate images with Ollama's OpenAI-compatible image endpoint.
+    zh_Hans: 使用 Ollama 的 OpenAI 兼容图像端点生成图像。
+    pt_BR: Gere imagens com o endpoint compatível com OpenAI do Ollama.
+  icon: icon.svg
+  tags:
+    - image
+    - design
+    - social
+credentials_for_provider:
+  base_url:
+    type: text-input
+    required: true
+    label:
+      en_US: Ollama base URL
+      zh_Hans: Ollama 基础 URL
+      pt_BR: URL base do Ollama
+    placeholder:
+      en_US: http://localhost:11434 or http://host.docker.internal:11434
+      zh_Hans: http://localhost:11434 或 http://host.docker.internal:11434
+      pt_BR: http://localhost:11434 ou http://host.docker.internal:11434
+    help:
+      en_US: You can enter either the root URL or a URL ending in /v1. The plugin will normalize it automatically.
+      zh_Hans: 你可以填写根 URL 或以 /v1 结尾的 URL，插件会自动规范化。
+      pt_BR: Você pode informar a URL raiz ou uma URL terminando em /v1. O plugin irá normalizar automaticamente.
+  api_key:
+    type: secret-input
+    required: false
+    label:
+      en_US: API key
+      zh_Hans: API Key
+      pt_BR: Chave de API
+    placeholder:
+      en_US: ollama
+      zh_Hans: ollama
+      pt_BR: ollama
+    help:
+      en_US: Local Ollama usually ignores this value, but some clients still expect a bearer token.
+      zh_Hans: 本地 Ollama 通常会忽略该值，但某些客户端仍会要求 Bearer Token。
+      pt_BR: O Ollama local geralmente ignora esse valor, mas alguns clientes ainda esperam um bearer token.
+  default_model:
+    type: text-input
+    required: true
+    label:
+      en_US: Default image model
+      zh_Hans: 默认图像模型
+      pt_BR: Modelo de imagem padrão
+    placeholder:
+      en_US: x/flux2-klein
+      zh_Hans: x/flux2-klein
+      pt_BR: x/flux2-klein
+    help:
+      en_US: The plugin will use this model unless the tool call overrides it.
+      zh_Hans: 除非工具调用显式覆盖，否则插件将使用该模型。
+      pt_BR: O plugin usará este modelo, a menos que a chamada da ferramenta o substitua.
+  timeout:
+    type: text-input
+    required: false
+    label:
+      en_US: Request timeout (seconds)
+      zh_Hans: 请求超时（秒）
+      pt_BR: Timeout da requisição (segundos)
+    placeholder:
+      en_US: "180"
+      zh_Hans: "180"
+      pt_BR: "180"
+    help:
+      en_US: Increase this for slower machines or larger images.
+      zh_Hans: 对于较慢机器或更大图像，可适当增大该值。
+      pt_BR: Aumente isso para máquinas mais lentas ou imagens maiores.
+tools:
+  - tools/image_generate.yaml
+extra:
+  python:
+    source: provider/ollama_flux2_klein.py

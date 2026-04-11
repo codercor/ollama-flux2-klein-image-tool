@@ -1,0 +1,40 @@
+version: 0.1.0
+type: plugin
+author: codercor
+name: ollama_flux2_klein_image_tool
+label:
+  en_US: Ollama FLUX.2 Klein Image Tool
+  zh_Hans: Ollama FLUX.2 Klein 图像工具
+  pt_BR: Ferramenta de Imagem Ollama FLUX.2 Klein
+description:
+  en_US: Generate images in Dify with Ollama using x/flux2-klein.
+  zh_Hans: 在 Dify 中使用 Ollama 的 x/flux2-klein 生成图像。
+  pt_BR: Gere imagens no Dify com Ollama usando x/flux2-klein.
+privacy: PRIVACY.md
+icon: icon.svg
+created_at: 2026-04-10T12:00:00Z
+resource:
+  memory: 268435456
+  permission:
+    tool:
+      enabled: true
+    app:
+      enabled: false
+    endpoint:
+      enabled: false
+    storage:
+      enabled: false
+      size: 1048576
+plugins:
+  tools:
+    - provider/ollama_flux2_klein.yaml
+meta:
+  version: 0.0.1
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main
+  minimum_dify_version: 1.9.0
