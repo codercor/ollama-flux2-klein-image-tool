@@ -90,5 +90,5 @@ This should create a `.difypkg` file that you can install from Dify using local 
 ## Example prompt
 
 ```text
-Create a premium Instagram launch visual for SKRILLEX with a dark luxury aesthetic, black and charcoal base, acid green accents, sharp editorial typography, cinematic lighting, centered focal point, strong negative space, high-end branding, include exact text: "SKRILLEX IS LIVE", "The next creative system starts now", "Discover More".
+Minimalist geometric editorial illustration on a warm paper background, crisp ink linework, balanced negative space, studio lighting.
 ```
