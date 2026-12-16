@@ -1,6 +1,14 @@
 # Ollama FLUX.2 Klein Image Tool for Dify
 
-A local Dify tool plugin that calls Ollama's OpenAI-compatible image generation endpoint and returns generated PNG files back to Dify.
+[Install from Dify Marketplace](https://marketplace.dify.ai/plugin/codercor/ollama_flux2_klein_image_tool) · [Tool implementation](tools/image_generate.py) · [Privacy](PRIVACY.md)
+
+Generate PNG images inside a Dify workflow using a model hosted on your own Ollama server. Pass the image to a downstream step and keep the prompt and model name alongside it.
+
+## Try it in a workflow
+
+1. Install the plugin and configure an Ollama endpoint that your Dify plugin runtime can reach.
+2. Add the image generation tool to a workflow. Connect a text input to `prompt` and request one image.
+3. Connect the file output to the final step. Check `image_count` and `model` in the workflow output.
 
 ## What it does
 
@@ -12,9 +20,9 @@ A local Dify tool plugin that calls Ollama's OpenAI-compatible image generation 
   - `image_count`
   - `prompt_used`
 
-## Important note
+## Before you start
 
-At the time this starter was prepared, Ollama's image-generation support for FLUX.2 Klein was documented as working on macOS, with Windows and Linux support still rolling out. If generation fails even though the plugin is wired correctly, verify your Ollama/image-model support first.
+Verify that your Ollama build, platform and chosen model support image generation. The plugin sends prompts to the configured server. A remote endpoint processes those prompts on that server.
 
 ## Python compatibility
 
